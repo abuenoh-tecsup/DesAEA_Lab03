@@ -1,0 +1,72 @@
+﻿<Window x:Class="Lab03.ProductListDataTableWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab03"
+        mc:Ignorable="d"
+        Title="ProductListDataTableWindow" Height="450" Width="800">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 🔷 TÍTULO -->
+        <Border Background="#C0C0C0" BorderBrush="Black" BorderThickness="2" Padding="8">
+            <TextBlock Text="LISTADO DE PRODUCTOS - DATATABLE"
+                       FontSize="18"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <!-- 🔹 BOTONES -->
+        <Border Grid.Row="1" Margin="0,10,0,10"
+                Background="#EAEAEA" BorderBrush="Black" BorderThickness="2" Padding="10">
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+
+                <Button x:Name="BtnCargar" Click="BtnCargar_Click"
+                        Content="Cargar Datos"
+                        Width="120" Height="35"
+                        Margin="10"
+                        Background="#F4A460"
+                        FontWeight="Bold"/>
+
+                <Button x:Name="BtnLimpiar" Click="BtnLimpiar_Click"
+                        Content="Limpiar"
+                        Width="120" Height="35"
+                        Margin="10"
+                        Background="#D3D3D3"
+                        FontWeight="Bold"/>
+
+                <Button x:Name="BtnVolver" Click="BtnVolver_Click"
+                        Content="Volver"
+                        Width="120" Height="35"
+                        Margin="10"
+                        Background="#CD5C5C"
+                        FontWeight="Bold"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 🔶 TABLA -->
+        <Border Grid.Row="2"
+                Background="White"
+                BorderBrush="Black"
+                BorderThickness="2"
+                Padding="5">
+
+            <DataGrid x:Name="dgProducts"
+                      AutoGenerateColumns="True"
+                      IsReadOnly="True"
+                      GridLinesVisibility="All"
+                      HeadersVisibility="Column"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F0F0F0"
+                      FontSize="13"/>
+        </Border>
+
+    </Grid>
+</Window>
